@@ -1,0 +1,3610 @@
+{
+ "version": "2.0.0",
+ "families": {
+  "galaxy": {
+   "photo": "M 31",
+   "nodes": [
+    {
+     "id": "subs",
+     "title": {
+      "en": "Subs",
+      "ja": "サブ"
+     },
+     "brief": {
+      "en": "Every frame the telescope took of the object.",
+      "ja": "望遠鏡がその天体を撮影したすべてのフレーム。"
+     },
+     "img": "pipeline/strip/galaxy_subs.jpg"
+    },
+    {
+     "id": "discard",
+     "title": {
+      "en": "Sub sorting",
+      "ja": "サブの選別"
+     },
+     "brief": {
+      "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+      "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+     },
+     "img": "pipeline/strip/galaxy_discard.jpg"
+    },
+    {
+     "id": "register",
+     "title": {
+      "en": "Registration",
+      "ja": "位置合わせ"
+     },
+     "brief": {
+      "en": "Lines every frame up on the same stars.",
+      "ja": "すべてのフレームを同じ星で重ね合わせます。"
+     },
+     "img": "pipeline/strip/galaxy_register.jpg"
+    },
+    {
+     "id": "stack",
+     "title": {
+      "en": "Stack",
+      "ja": "スタック"
+     },
+     "brief": {
+      "en": "Averages the frames into one deep, low-noise image.",
+      "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+     },
+     "img": "pipeline/strip/galaxy_stack.jpg"
+    },
+    {
+     "id": "bgext",
+     "title": {
+      "en": "Background removal",
+      "ja": "背景除去"
+     },
+     "brief": {
+      "en": "Takes out light pollution and sky gradients, keeping the object.",
+      "ja": "光害や空のムラを取り除き、天体は残します。"
+     },
+     "img": "pipeline/strip/galaxy_bgext.jpg"
+    },
+    {
+     "id": "pcc",
+     "title": {
+      "en": "Colour calibration",
+      "ja": "色の校正"
+     },
+     "brief": {
+      "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+      "ja": "写っている星のカタログの色から本当の色を決めます。"
+     },
+     "img": "pipeline/strip/galaxy_pcc.jpg"
+    },
+    {
+     "id": "denoise",
+     "title": {
+      "en": "Noise reduction",
+      "ja": "ノイズ除去"
+     },
+     "brief": {
+      "en": "AI noise reduction while the data is still linear.",
+      "ja": "データがリニアなうちにAIでノイズを減らします。"
+     },
+     "img": "pipeline/strip/galaxy_denoise.jpg"
+    },
+    {
+     "id": "stretch_prep",
+     "title": {
+      "en": "Colour smoothing",
+      "ja": "色ノイズの平滑化"
+     },
+     "brief": {
+      "en": "Smooths colour noise before the stretch would amplify it.",
+      "ja": "ストレッチで増幅される前に色ノイズをならします。"
+     },
+     "img": "pipeline/strip/galaxy_stretch_prep.jpg"
+    },
+    {
+     "id": "stretch",
+     "title": {
+      "en": "Stretch",
+      "ja": "ストレッチ"
+     },
+     "brief": {
+      "en": "Brings the faint light up to where the eye can see it.",
+      "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+     },
+     "img": "pipeline/strip/galaxy_stretch.jpg"
+    },
+    {
+     "id": "starnet",
+     "title": {
+      "en": "Star split",
+      "ja": "星の分離"
+     },
+     "brief": {
+      "en": "Separates the stars from the gas and dust so each is finished on its own.",
+      "ja": "星とガス・塵を分け、それぞれ別に仕上げます。"
+     },
+     "img": "pipeline/strip/galaxy_starnet.jpg"
+    },
+    {
+     "id": "carpet",
+     "title": {
+      "en": "Star balance",
+      "ja": "星のバランス"
+     },
+     "brief": {
+      "en": "Tones the stars down so the object leads.",
+      "ja": "主役の天体が引き立つよう星を控えめにします。"
+     },
+     "img": "pipeline/strip/galaxy_carpet.jpg"
+    },
+    {
+     "id": "handback",
+     "title": {
+      "en": "Core hand-back",
+      "ja": "中心部の復元"
+     },
+     "brief": {
+      "en": "Returns the bright core's own detail after the stretch.",
+      "ja": "ストレッチ後、明るい中心部の細部を戻します。"
+     },
+     "img": "pipeline/strip/galaxy_handback.jpg"
+    },
+    {
+     "id": "star_limit",
+     "title": {
+      "en": "Star colour",
+      "ja": "星の色"
+     },
+     "brief": {
+      "en": "Gives stars colour without oversaturating them.",
+      "ja": "星に色を与えつつ、やりすぎないようにします。"
+     },
+     "img": "pipeline/strip/galaxy_star_limit.jpg"
+    },
+    {
+     "id": "star_dr",
+     "title": {
+      "en": "Star cores",
+      "ja": "星の芯"
+     },
+     "brief": {
+      "en": "Keeps bright star cores round and unclipped.",
+      "ja": "明るい星の芯を丸く、飛ばないように保ちます。"
+     },
+     "img": "pipeline/strip/galaxy_star_dr.jpg"
+    },
+    {
+     "id": "tone",
+     "title": {
+      "en": "Tone",
+      "ja": "トーン"
+     },
+     "brief": {
+      "en": "Sets the object's brightness and contrast.",
+      "ja": "天体の明るさとコントラストを整えます。"
+     },
+     "img": "pipeline/strip/galaxy_tone.jpg"
+    },
+    {
+     "id": "blowout",
+     "title": {
+      "en": "Highlight recovery",
+      "ja": "ハイライトの回復"
+     },
+     "brief": {
+      "en": "Keeps bright cores from burning out to white.",
+      "ja": "明るい中心部が白飛びしないようにします。"
+     },
+     "img": "pipeline/strip/galaxy_blowout.jpg"
+    },
+    {
+     "id": "sat_prep",
+     "title": {
+      "en": "Saturation prep",
+      "ja": "彩度の下準備"
+     },
+     "brief": {
+      "en": "Cleans colour so saturation does not boost noise.",
+      "ja": "彩度を上げてもノイズが増えないよう色を整えます。"
+     },
+     "img": "pipeline/strip/galaxy_sat_prep.jpg"
+    },
+    {
+     "id": "saturation",
+     "title": {
+      "en": "Saturation",
+      "ja": "彩度"
+     },
+     "brief": {
+      "en": "Brings out the object's natural colour.",
+      "ja": "天体本来の色を引き出します。"
+     },
+     "img": "pipeline/strip/galaxy_saturation.jpg"
+    },
+    {
+     "id": "starless_sharpen",
+     "title": {
+      "en": "Detail",
+      "ja": "ディテール"
+     },
+     "brief": {
+      "en": "Sharpens structure in the gas and dust.",
+      "ja": "ガスや塵の構造をくっきりさせます。"
+     },
+     "img": "pipeline/strip/galaxy_starless_sharpen.jpg"
+    },
+    {
+     "id": "recombine",
+     "title": {
+      "en": "Recombine",
+      "ja": "再合成"
+     },
+     "brief": {
+      "en": "Puts the stars back over the finished gas and dust.",
+      "ja": "仕上げたガスや塵の上に星を戻します。"
+     },
+     "img": "pipeline/strip/galaxy_recombine.jpg"
+    },
+    {
+     "id": "sharpen",
+     "title": {
+      "en": "Sharpen",
+      "ja": "シャープ"
+     },
+     "brief": {
+      "en": "A light final sharpen of the object.",
+      "ja": "仕上げに天体を軽くシャープにします。"
+     },
+     "img": "pipeline/strip/galaxy_sharpen.jpg"
+    },
+    {
+     "id": "n2n",
+     "title": {
+      "en": "DSND",
+      "ja": "DSND"
+     },
+     "brief": {
+      "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+      "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+     },
+     "img": "pipeline/strip/galaxy_n2n.jpg"
+    },
+    {
+     "id": "shrink",
+     "title": {
+      "en": "Resample",
+      "ja": "リサンプル"
+     },
+     "brief": {
+      "en": "Processed at twice the size, then brought back down for clean edges.",
+      "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+     },
+     "img": "pipeline/strip/galaxy_shrink.jpg"
+    },
+    {
+     "id": "output",
+     "title": {
+      "en": "Output",
+      "ja": "出力"
+     },
+     "brief": {
+      "en": "The finished image.",
+      "ja": "完成した画像。"
+     },
+     "img": "pipeline/strip/galaxy_output.jpg"
+    },
+    {
+     "id": "crop",
+     "title": {
+      "en": "Crop",
+      "ja": "トリミング"
+     },
+     "brief": {
+      "en": "Trims edges only some frames covered, at the telescope's own shape.",
+      "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+     },
+     "img": "pipeline/strip/galaxy_crop.jpg"
+    },
+    {
+     "id": "signature",
+     "title": {
+      "en": "Signature",
+      "ja": "サイン"
+     },
+     "brief": {
+      "en": "The photographer's signature on selected photos.",
+      "ja": "選んだ写真に撮影者のサインを入れます。"
+     },
+     "img": "pipeline/strip/galaxy_signature.jpg"
+    },
+    {
+     "id": "ship",
+     "title": {
+      "en": "Album",
+      "ja": "アルバム"
+     },
+     "brief": {
+      "en": "Into the album you are looking at.",
+      "ja": "今ご覧のアルバムへ。"
+     },
+     "img": "pipeline/strip/galaxy_ship.jpg"
+    }
+   ]
+  },
+  "nebula": {
+   "photo": "M 8",
+   "nodes": [
+    {
+     "id": "subs",
+     "title": {
+      "en": "Subs",
+      "ja": "サブ"
+     },
+     "brief": {
+      "en": "Every frame the telescope took of the object.",
+      "ja": "望遠鏡がその天体を撮影したすべてのフレーム。"
+     },
+     "img": "pipeline/strip/nebula_subs.jpg"
+    },
+    {
+     "id": "discard",
+     "title": {
+      "en": "Sub sorting",
+      "ja": "サブの選別"
+     },
+     "brief": {
+      "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+      "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+     },
+     "img": "pipeline/strip/nebula_discard.jpg"
+    },
+    {
+     "id": "register",
+     "title": {
+      "en": "Registration",
+      "ja": "位置合わせ"
+     },
+     "brief": {
+      "en": "Lines every frame up on the same stars.",
+      "ja": "すべてのフレームを同じ星で重ね合わせます。"
+     },
+     "img": "pipeline/strip/nebula_register.jpg"
+    },
+    {
+     "id": "stack",
+     "title": {
+      "en": "Stack",
+      "ja": "スタック"
+     },
+     "brief": {
+      "en": "Averages the frames into one deep, low-noise image.",
+      "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+     },
+     "img": "pipeline/strip/nebula_stack.jpg"
+    },
+    {
+     "id": "bgext",
+     "title": {
+      "en": "Background removal",
+      "ja": "背景除去"
+     },
+     "brief": {
+      "en": "Takes out light pollution and sky gradients, keeping the object.",
+      "ja": "光害や空のムラを取り除き、天体は残します。"
+     },
+     "img": "pipeline/strip/nebula_bgext.jpg"
+    },
+    {
+     "id": "pcc",
+     "title": {
+      "en": "Colour calibration",
+      "ja": "色の校正"
+     },
+     "brief": {
+      "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+      "ja": "写っている星のカタログの色から本当の色を決めます。"
+     },
+     "img": "pipeline/strip/nebula_pcc.jpg"
+    },
+    {
+     "id": "sky_colour",
+     "title": {
+      "en": "Sky colour",
+      "ja": "空の色"
+     },
+     "brief": {
+      "en": "Makes the empty sky a neutral black.",
+      "ja": "何もない空を中性の黒にします。"
+     },
+     "img": "pipeline/strip/nebula_sky_colour.jpg"
+    },
+    {
+     "id": "denoise",
+     "title": {
+      "en": "Noise reduction",
+      "ja": "ノイズ除去"
+     },
+     "brief": {
+      "en": "AI noise reduction while the data is still linear.",
+      "ja": "データがリニアなうちにAIでノイズを減らします。"
+     },
+     "img": "pipeline/strip/nebula_denoise.jpg"
+    },
+    {
+     "id": "stretch_prep",
+     "title": {
+      "en": "Colour smoothing",
+      "ja": "色ノイズの平滑化"
+     },
+     "brief": {
+      "en": "Smooths colour noise before the stretch would amplify it.",
+      "ja": "ストレッチで増幅される前に色ノイズをならします。"
+     },
+     "img": "pipeline/strip/nebula_stretch_prep.jpg"
+    },
+    {
+     "id": "stretch",
+     "title": {
+      "en": "Stretch",
+      "ja": "ストレッチ"
+     },
+     "brief": {
+      "en": "Brings the faint light up to where the eye can see it.",
+      "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+     },
+     "img": "pipeline/strip/nebula_stretch.jpg"
+    },
+    {
+     "id": "starnet",
+     "title": {
+      "en": "Star split",
+      "ja": "星の分離"
+     },
+     "brief": {
+      "en": "Separates the stars from the gas and dust so each is finished on its own.",
+      "ja": "星とガス・塵を分け、それぞれ別に仕上げます。"
+     },
+     "img": "pipeline/strip/nebula_starnet.jpg"
+    },
+    {
+     "id": "carpet",
+     "title": {
+      "en": "Star balance",
+      "ja": "星のバランス"
+     },
+     "brief": {
+      "en": "Tones the stars down so the object leads.",
+      "ja": "主役の天体が引き立つよう星を控えめにします。"
+     },
+     "img": "pipeline/strip/nebula_carpet.jpg"
+    },
+    {
+     "id": "star_limit",
+     "title": {
+      "en": "Star colour",
+      "ja": "星の色"
+     },
+     "brief": {
+      "en": "Gives stars colour without oversaturating them.",
+      "ja": "星に色を与えつつ、やりすぎないようにします。"
+     },
+     "img": "pipeline/strip/nebula_star_limit.jpg"
+    },
+    {
+     "id": "star_dr",
+     "title": {
+      "en": "Star cores",
+      "ja": "星の芯"
+     },
+     "brief": {
+      "en": "Keeps bright star cores round and unclipped.",
+      "ja": "明るい星の芯を丸く、飛ばないように保ちます。"
+     },
+     "img": "pipeline/strip/nebula_star_dr.jpg"
+    },
+    {
+     "id": "tone",
+     "title": {
+      "en": "Tone",
+      "ja": "トーン"
+     },
+     "brief": {
+      "en": "Sets the object's brightness and contrast.",
+      "ja": "天体の明るさとコントラストを整えます。"
+     },
+     "img": "pipeline/strip/nebula_tone.jpg"
+    },
+    {
+     "id": "blowout",
+     "title": {
+      "en": "Highlight recovery",
+      "ja": "ハイライトの回復"
+     },
+     "brief": {
+      "en": "Keeps bright cores from burning out to white.",
+      "ja": "明るい中心部が白飛びしないようにします。"
+     },
+     "img": "pipeline/strip/nebula_blowout.jpg"
+    },
+    {
+     "id": "sat_prep",
+     "title": {
+      "en": "Saturation prep",
+      "ja": "彩度の下準備"
+     },
+     "brief": {
+      "en": "Cleans colour so saturation does not boost noise.",
+      "ja": "彩度を上げてもノイズが増えないよう色を整えます。"
+     },
+     "img": "pipeline/strip/nebula_sat_prep.jpg"
+    },
+    {
+     "id": "saturation",
+     "title": {
+      "en": "Saturation",
+      "ja": "彩度"
+     },
+     "brief": {
+      "en": "Brings out the object's natural colour.",
+      "ja": "天体本来の色を引き出します。"
+     },
+     "img": "pipeline/strip/nebula_saturation.jpg"
+    },
+    {
+     "id": "starless_sharpen",
+     "title": {
+      "en": "Detail",
+      "ja": "ディテール"
+     },
+     "brief": {
+      "en": "Sharpens structure in the gas and dust.",
+      "ja": "ガスや塵の構造をくっきりさせます。"
+     },
+     "img": "pipeline/strip/nebula_starless_sharpen.jpg"
+    },
+    {
+     "id": "recombine",
+     "title": {
+      "en": "Recombine",
+      "ja": "再合成"
+     },
+     "brief": {
+      "en": "Puts the stars back over the finished gas and dust.",
+      "ja": "仕上げたガスや塵の上に星を戻します。"
+     },
+     "img": "pipeline/strip/nebula_recombine.jpg"
+    },
+    {
+     "id": "mscale_nr",
+     "title": {
+      "en": "Fine smoothing",
+      "ja": "仕上げの平滑化"
+     },
+     "brief": {
+      "en": "Evens out the last blotchy noise in the sky.",
+      "ja": "空に残ったまだらなノイズをならします。"
+     },
+     "img": "pipeline/strip/nebula_mscale_nr.jpg"
+    },
+    {
+     "id": "n2n",
+     "title": {
+      "en": "DSND",
+      "ja": "DSND"
+     },
+     "brief": {
+      "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+      "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+     },
+     "img": "pipeline/strip/nebula_n2n.jpg"
+    },
+    {
+     "id": "shrink",
+     "title": {
+      "en": "Resample",
+      "ja": "リサンプル"
+     },
+     "brief": {
+      "en": "Processed at twice the size, then brought back down for clean edges.",
+      "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+     },
+     "img": "pipeline/strip/nebula_shrink.jpg"
+    },
+    {
+     "id": "output",
+     "title": {
+      "en": "Output",
+      "ja": "出力"
+     },
+     "brief": {
+      "en": "The finished image.",
+      "ja": "完成した画像。"
+     },
+     "img": "pipeline/strip/nebula_output.jpg"
+    },
+    {
+     "id": "crop",
+     "title": {
+      "en": "Crop",
+      "ja": "トリミング"
+     },
+     "brief": {
+      "en": "Trims edges only some frames covered, at the telescope's own shape.",
+      "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+     },
+     "img": "pipeline/strip/nebula_crop.jpg"
+    },
+    {
+     "id": "signature",
+     "title": {
+      "en": "Signature",
+      "ja": "サイン"
+     },
+     "brief": {
+      "en": "The photographer's signature on selected photos.",
+      "ja": "選んだ写真に撮影者のサインを入れます。"
+     },
+     "img": "pipeline/strip/nebula_signature.jpg"
+    },
+    {
+     "id": "ship",
+     "title": {
+      "en": "Album",
+      "ja": "アルバム"
+     },
+     "brief": {
+      "en": "Into the album you are looking at.",
+      "ja": "今ご覧のアルバムへ。"
+     },
+     "img": "pipeline/strip/nebula_ship.jpg"
+    }
+   ]
+  },
+  "cluster": {
+   "photo": "NGC 869",
+   "nodes": [
+    {
+     "id": "subs",
+     "title": {
+      "en": "Subs",
+      "ja": "サブ"
+     },
+     "brief": {
+      "en": "Every frame the telescope took of the object.",
+      "ja": "望遠鏡がその天体を撮影したすべてのフレーム。"
+     },
+     "img": "pipeline/strip/cluster_subs.jpg"
+    },
+    {
+     "id": "discard",
+     "title": {
+      "en": "Sub sorting",
+      "ja": "サブの選別"
+     },
+     "brief": {
+      "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+      "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+     }
+    },
+    {
+     "id": "register",
+     "title": {
+      "en": "Registration",
+      "ja": "位置合わせ"
+     },
+     "brief": {
+      "en": "Lines every frame up on the same stars.",
+      "ja": "すべてのフレームを同じ星で重ね合わせます。"
+     },
+     "img": "pipeline/strip/cluster_register.jpg"
+    },
+    {
+     "id": "stack",
+     "title": {
+      "en": "Stack",
+      "ja": "スタック"
+     },
+     "brief": {
+      "en": "Averages the frames into one deep, low-noise image.",
+      "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+     },
+     "img": "pipeline/strip/cluster_stack.jpg"
+    },
+    {
+     "id": "bgext",
+     "title": {
+      "en": "Background removal",
+      "ja": "背景除去"
+     },
+     "brief": {
+      "en": "Takes out light pollution and sky gradients, keeping the object.",
+      "ja": "光害や空のムラを取り除き、天体は残します。"
+     },
+     "img": "pipeline/strip/cluster_bgext.jpg"
+    },
+    {
+     "id": "pcc",
+     "title": {
+      "en": "Colour calibration",
+      "ja": "色の校正"
+     },
+     "brief": {
+      "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+      "ja": "写っている星のカタログの色から本当の色を決めます。"
+     },
+     "img": "pipeline/strip/cluster_pcc.jpg"
+    },
+    {
+     "id": "denoise",
+     "title": {
+      "en": "Noise reduction",
+      "ja": "ノイズ除去"
+     },
+     "brief": {
+      "en": "AI noise reduction while the data is still linear.",
+      "ja": "データがリニアなうちにAIでノイズを減らします。"
+     },
+     "img": "pipeline/strip/cluster_denoise.jpg"
+    },
+    {
+     "id": "stretch_prep",
+     "title": {
+      "en": "Colour smoothing",
+      "ja": "色ノイズの平滑化"
+     },
+     "brief": {
+      "en": "Smooths colour noise before the stretch would amplify it.",
+      "ja": "ストレッチで増幅される前に色ノイズをならします。"
+     },
+     "img": "pipeline/strip/cluster_stretch_prep.jpg"
+    },
+    {
+     "id": "stretch",
+     "title": {
+      "en": "Stretch",
+      "ja": "ストレッチ"
+     },
+     "brief": {
+      "en": "Brings the faint light up to where the eye can see it.",
+      "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+     },
+     "img": "pipeline/strip/cluster_stretch.jpg"
+    },
+    {
+     "id": "minimal",
+     "title": {
+      "en": "Finish",
+      "ja": "仕上げ"
+     },
+     "brief": {
+      "en": "Tone, colour and smoothing for star fields, in one light pass.",
+      "ja": "星野のためのトーン・色・平滑化を軽く一度に行います。"
+     },
+     "img": "pipeline/strip/cluster_minimal.jpg"
+    },
+    {
+     "id": "starcolour",
+     "title": {
+      "en": "Star colour",
+      "ja": "星の色"
+     },
+     "brief": {
+      "en": "Gives stars colour without oversaturating them.",
+      "ja": "星に色を与えつつ、やりすぎないようにします。"
+     },
+     "img": "pipeline/strip/cluster_starcolour.jpg"
+    },
+    {
+     "id": "n2n",
+     "title": {
+      "en": "DSND",
+      "ja": "DSND"
+     },
+     "brief": {
+      "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+      "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+     },
+     "img": "pipeline/strip/cluster_n2n.jpg"
+    },
+    {
+     "id": "shrink",
+     "title": {
+      "en": "Resample",
+      "ja": "リサンプル"
+     },
+     "brief": {
+      "en": "Processed at twice the size, then brought back down for clean edges.",
+      "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+     },
+     "img": "pipeline/strip/cluster_shrink.jpg"
+    },
+    {
+     "id": "output",
+     "title": {
+      "en": "Output",
+      "ja": "出力"
+     },
+     "brief": {
+      "en": "The finished image.",
+      "ja": "完成した画像。"
+     },
+     "img": "pipeline/strip/cluster_output.jpg"
+    },
+    {
+     "id": "crop",
+     "title": {
+      "en": "Crop",
+      "ja": "トリミング"
+     },
+     "brief": {
+      "en": "Trims edges only some frames covered, at the telescope's own shape.",
+      "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+     },
+     "img": "pipeline/strip/cluster_crop.jpg"
+    },
+    {
+     "id": "signature",
+     "title": {
+      "en": "Signature",
+      "ja": "サイン"
+     },
+     "brief": {
+      "en": "The photographer's signature on selected photos.",
+      "ja": "選んだ写真に撮影者のサインを入れます。"
+     },
+     "img": "pipeline/strip/cluster_signature.jpg"
+    },
+    {
+     "id": "ship",
+     "title": {
+      "en": "Album",
+      "ja": "アルバム"
+     },
+     "brief": {
+      "en": "Into the album you are looking at.",
+      "ja": "今ご覧のアルバムへ。"
+     },
+     "img": "pipeline/strip/cluster_ship.jpg"
+    }
+   ]
+  }
+ },
+ "vs": {
+  "vs": "1.0.0",
+  "objects": 85,
+  "snr": {
+   "median_ratio": 1.451,
+   "share_improved": 0.953
+  },
+  "chroma": {
+   "median_ratio": 0.569,
+   "share_improved": 0.918
+  },
+  "sky_noise": {
+   "median_ratio": 0.826,
+   "share_improved": 0.894
+  },
+  "flatness": {
+   "median_ratio": 0.753,
+   "share_improved": 0.729
+  }
+ },
+ "graph": {
+  "w": 6120.0,
+  "h": 1530.0,
+  "nodes": [
+   {
+    "id": "subs",
+    "fam": "",
+    "title": "Subs (Telescope)",
+    "cat": "input",
+    "x": 40.0,
+    "y": 660.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Every frame the telescope took of the object.",
+     "ja": "望遠鏡がその天体を撮影したすべてのフレーム。"
+    },
+    "title_ja": "サブ",
+    "img": "pipeline/strip/n_subs.jpg",
+    "imgL": "pipeline/strip/n_subs_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "platesolve",
+    "fam": "",
+    "title": "Plate solve (ASTAP)",
+    "cat": "input",
+    "x": 280.0,
+    "y": 660.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Finds exactly where in the sky the telescope pointed, from the stars.",
+     "ja": "星の並びから、望遠鏡が空のどこを向いていたかを正確に求めます。"
+    },
+    "title_ja": "プレートソルブ"
+   },
+   {
+    "id": "category",
+    "fam": "",
+    "title": "Category",
+    "cat": "category",
+    "x": 500.0,
+    "y": 660.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Sorts the object into the galaxy, nebula or cluster branch.",
+     "ja": "天体を銀河・星雲・星団のどの枝で処理するかを決めます。"
+    },
+    "title_ja": "分類"
+   },
+   {
+    "id": "discard@galaxy",
+    "fam": "galaxy",
+    "title": "Sub organization",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+     "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+    },
+    "title_ja": "サブの選別",
+    "img": "pipeline/strip/n_discard_galaxy.jpg",
+    "imgL": "pipeline/strip/n_discard_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "register@galaxy",
+    "fam": "galaxy",
+    "title": "Register (pinned ref)",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Lines every frame up on the same stars.",
+     "ja": "すべてのフレームを同じ星で重ね合わせます。"
+    },
+    "title_ja": "位置合わせ",
+    "img": "pipeline/strip/n_register_galaxy.jpg",
+    "imgL": "pipeline/strip/n_register_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stack@galaxy",
+    "fam": "galaxy",
+    "title": "Stack",
+    "cat": "stack",
+    "x": 1040.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Averages the frames into one deep, low-noise image.",
+     "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+    },
+    "title_ja": "スタック",
+    "img": "pipeline/strip/n_stack_galaxy.jpg",
+    "imgL": "pipeline/strip/n_stack_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "bgext@galaxy",
+    "fam": "galaxy",
+    "title": "DBE - Dynamic Background Extraction",
+    "cat": "linear",
+    "x": 1040.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Takes out light pollution and sky gradients, keeping the object.",
+     "ja": "光害や空のムラを取り除き、天体は残します。"
+    },
+    "title_ja": "背景除去",
+    "img": "pipeline/strip/n_bgext_galaxy.jpg",
+    "imgL": "pipeline/strip/n_bgext_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "pcc@galaxy",
+    "fam": "galaxy",
+    "title": "Plate solve + colour cal",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+     "ja": "写っている星のカタログの色から本当の色を決めます。"
+    },
+    "title_ja": "色の校正",
+    "img": "pipeline/strip/n_pcc_galaxy.jpg",
+    "imgL": "pipeline/strip/n_pcc_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "sky_colour@galaxy",
+    "fam": "galaxy",
+    "title": "Dark-sky colour (linear)",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "Makes the empty sky a neutral black.",
+     "ja": "何もない空を中性の黒にします。"
+    },
+    "title_ja": "空の色",
+    "img": "pipeline/strip/n_sky_colour_galaxy.jpg",
+    "imgL": "pipeline/strip/n_sky_colour_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "denoise@galaxy",
+    "fam": "galaxy",
+    "title": "AI denoise (linear)",
+    "cat": "noise",
+    "x": 1640.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "AI noise reduction while the data is still linear.",
+     "ja": "データがリニアなうちにAIでノイズを減らします。"
+    },
+    "title_ja": "ノイズ除去",
+    "img": "pipeline/strip/n_denoise_galaxy.jpg",
+    "imgL": "pipeline/strip/n_denoise_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stretch_prep@galaxy",
+    "fam": "galaxy",
+    "title": "Stretch prep (conditioner)",
+    "cat": "colour",
+    "x": 1640.0,
+    "y": 40.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Smooths colour noise before the stretch would amplify it.",
+     "ja": "ストレッチで増幅される前に色ノイズをならします。"
+    },
+    "title_ja": "色ノイズの平滑化"
+   },
+   {
+    "id": "stretch@galaxy",
+    "fam": "galaxy",
+    "title": "Colour smooth + stretch",
+    "cat": "stretch",
+    "x": 1940.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Brings the faint light up to where the eye can see it.",
+     "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+    },
+    "title_ja": "ストレッチ",
+    "img": "pipeline/strip/n_stretch_galaxy.jpg",
+    "imgL": "pipeline/strip/n_stretch_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starnet@galaxy",
+    "fam": "galaxy",
+    "title": "StarNet split",
+    "cat": "split",
+    "x": 1940.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Separates the stars from the gas and dust so each is finished on its own.",
+     "ja": "星とガス・塵を分け、それぞれ別に仕上げます。"
+    },
+    "title_ja": "星の分離",
+    "img": "pipeline/strip/n_starnet_galaxy.jpg",
+    "imgL": "pipeline/strip/n_starnet_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "carpet@galaxy",
+    "fam": "galaxy",
+    "title": "Star-layer carpet",
+    "cat": "split",
+    "x": 2240.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Tones the stars down so the object leads.",
+     "ja": "主役の天体が引き立つよう星を控えめにします。"
+    },
+    "title_ja": "星のバランス",
+    "img": "pipeline/strip/n_carpet_galaxy.jpg",
+    "imgL": "pipeline/strip/n_carpet_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "star_limit@galaxy",
+    "fam": "galaxy",
+    "title": "Star colour limit (star layer)",
+    "cat": "split",
+    "x": 2540.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Gives stars colour without oversaturating them.",
+     "ja": "星に色を与えつつ、やりすぎないようにします。"
+    },
+    "title_ja": "星の色",
+    "img": "pipeline/strip/n_star_limit_galaxy.jpg",
+    "imgL": "pipeline/strip/n_star_limit_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "star_dr@galaxy",
+    "fam": "galaxy",
+    "title": "Star dynamic range",
+    "cat": "split",
+    "x": 2840.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Keeps bright star cores round and unclipped.",
+     "ja": "明るい星の芯を丸く、飛ばないように保ちます。"
+    },
+    "title_ja": "星の芯",
+    "img": "pipeline/strip/n_star_dr_galaxy.jpg",
+    "imgL": "pipeline/strip/n_star_dr_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "recombine@galaxy",
+    "fam": "galaxy",
+    "title": "Screen stars back (image combiner)",
+    "cat": "finish",
+    "x": 4640.0,
+    "y": 260.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Puts the stars back over the finished gas and dust.",
+     "ja": "仕上げたガスや塵の上に星を戻します。"
+    },
+    "title_ja": "再合成"
+   },
+   {
+    "id": "dual_band@galaxy",
+    "fam": "galaxy",
+    "title": "Dual-band bias (false colour)",
+    "cat": "colour",
+    "x": 2540.0,
+    "y": 260.0,
+    "w": 186,
+    "status": "planned",
+    "brief": {
+     "en": "Balances colour for photos taken through the light-pollution filter.",
+     "ja": "光害カットフィルターで撮った写真の色のバランスを整えます。"
+    },
+    "title_ja": "デュアルバンドの補正"
+   },
+   {
+    "id": "tone@galaxy",
+    "fam": "galaxy",
+    "title": "Tone solve",
+    "cat": "tone",
+    "x": 2840.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sets the object's brightness and contrast.",
+     "ja": "天体の明るさとコントラストを整えます。"
+    },
+    "title_ja": "トーン",
+    "img": "pipeline/strip/n_tone_galaxy.jpg",
+    "imgL": "pipeline/strip/n_tone_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "blowout@galaxy",
+    "fam": "galaxy",
+    "title": "Blowout / core HDR",
+    "cat": "tone",
+    "x": 3140.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Keeps bright cores from burning out to white.",
+     "ja": "明るい中心部が白飛びしないようにします。"
+    },
+    "title_ja": "ハイライトの回復",
+    "img": "pipeline/strip/n_blowout_galaxy.jpg",
+    "imgL": "pipeline/strip/n_blowout_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starless_sharpen@galaxy",
+    "fam": "galaxy",
+    "title": "Starless sharpen",
+    "cat": "finish",
+    "x": 4340.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sharpens structure in the gas and dust.",
+     "ja": "ガスや塵の構造をくっきりさせます。"
+    },
+    "title_ja": "ディテール",
+    "img": "pipeline/strip/n_starless_sharpen_galaxy.jpg",
+    "imgL": "pipeline/strip/n_starless_sharpen_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "handback@galaxy",
+    "fam": "galaxy",
+    "title": "StarNet hand-back",
+    "cat": "split",
+    "x": 2240.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "per-target",
+    "brief": {
+     "en": "Returns the bright core's own detail after the stretch.",
+     "ja": "ストレッチ後、明るい中心部の細部を戻します。"
+    },
+    "title_ja": "中心部の復元",
+    "img": "pipeline/strip/n_handback_galaxy.jpg",
+    "imgL": "pipeline/strip/n_handback_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "haze_relief@galaxy",
+    "fam": "galaxy",
+    "title": "Haze relief (round dust dots)",
+    "cat": "noise",
+    "x": 3440.0,
+    "y": 260.0,
+    "w": 186,
+    "status": "planned",
+    "brief": {
+     "en": "Lets halos around stars fall off cleanly into the sky.",
+     "ja": "星のまわりのにじみが空へきれいに消えるようにします。"
+    },
+    "title_ja": "ハロの軽減"
+   },
+   {
+    "id": "sat_prep@galaxy",
+    "fam": "galaxy",
+    "title": "Saturation prep (colour by value)",
+    "cat": "colour",
+    "x": 3740.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Cleans colour so saturation does not boost noise.",
+     "ja": "彩度を上げてもノイズが増えないよう色を整えます。"
+    },
+    "title_ja": "彩度の下準備",
+    "img": "pipeline/strip/n_sat_prep_galaxy.jpg",
+    "imgL": "pipeline/strip/n_sat_prep_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "saturation@galaxy",
+    "fam": "galaxy",
+    "title": "Saturation",
+    "cat": "colour",
+    "x": 4040.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Brings out the object's natural colour.",
+     "ja": "天体本来の色を引き出します。"
+    },
+    "title_ja": "彩度",
+    "img": "pipeline/strip/n_saturation_galaxy.jpg",
+    "imgL": "pipeline/strip/n_saturation_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "sharpen@galaxy",
+    "fam": "galaxy",
+    "title": "Sharpen",
+    "cat": "finish",
+    "x": 4940.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "per-target",
+    "brief": {
+     "en": "A light final sharpen of the object.",
+     "ja": "仕上げに天体を軽くシャープにします。"
+    },
+    "title_ja": "シャープ",
+    "img": "pipeline/strip/n_sharpen_galaxy.jpg",
+    "imgL": "pipeline/strip/n_sharpen_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "mscale_nr@galaxy",
+    "fam": "galaxy",
+    "title": "Multiscale noise reduction",
+    "cat": "noise",
+    "x": 4940.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "Evens out the last blotchy noise in the sky.",
+     "ja": "空に残ったまだらなノイズをならします。"
+    },
+    "title_ja": "仕上げの平滑化",
+    "img": "pipeline/strip/n_mscale_nr_galaxy.jpg",
+    "imgL": "pipeline/strip/n_mscale_nr_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "n2n@galaxy",
+    "fam": "galaxy",
+    "title": "DSND Filter",
+    "cat": "dev",
+    "x": 5240.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+     "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+    },
+    "title_ja": "DSND",
+    "img": "pipeline/strip/n_n2n_galaxy.jpg",
+    "imgL": "pipeline/strip/n_n2n_galaxy_l.jpg",
+    "pass": true
+   },
+   {
+    "id": "shrink@galaxy",
+    "fam": "galaxy",
+    "title": "Bin 2x2 -> 1 (final size)",
+    "cat": "output",
+    "x": 5240.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Processed at twice the size, then brought back down for clean edges.",
+     "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+    },
+    "title_ja": "リサンプル",
+    "img": "pipeline/strip/n_shrink_galaxy.jpg",
+    "imgL": "pipeline/strip/n_shrink_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "output@galaxy",
+    "fam": "galaxy",
+    "title": "Render JPEG",
+    "cat": "output",
+    "x": 5540.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The finished image.",
+     "ja": "完成した画像。"
+    },
+    "title_ja": "出力",
+    "img": "pipeline/strip/n_output_galaxy.jpg",
+    "imgL": "pipeline/strip/n_output_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "crop@galaxy",
+    "fam": "galaxy",
+    "title": "Border crop",
+    "cat": "output",
+    "x": 5540.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Trims edges only some frames covered, at the telescope's own shape.",
+     "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+    },
+    "title_ja": "トリミング",
+    "img": "pipeline/strip/n_crop_galaxy.jpg",
+    "imgL": "pipeline/strip/n_crop_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "signature@galaxy",
+    "fam": "galaxy",
+    "title": "Signature",
+    "cat": "output",
+    "x": 5840.0,
+    "y": 260.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The photographer's signature on selected photos.",
+     "ja": "選んだ写真に撮影者のサインを入れます。"
+    },
+    "title_ja": "サイン",
+    "img": "pipeline/strip/n_signature_galaxy.jpg",
+    "imgL": "pipeline/strip/n_signature_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "ship@galaxy",
+    "fam": "galaxy",
+    "title": "Ship to album",
+    "cat": "output",
+    "x": 5840.0,
+    "y": 40.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Into the album you are looking at.",
+     "ja": "今ご覧のアルバムへ。"
+    },
+    "title_ja": "アルバム",
+    "img": "pipeline/strip/n_ship_galaxy.jpg",
+    "imgL": "pipeline/strip/n_ship_galaxy_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "discard@nebula",
+    "fam": "nebula",
+    "title": "Sub organization",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+     "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+    },
+    "title_ja": "サブの選別",
+    "img": "pipeline/strip/n_discard_nebula.jpg",
+    "imgL": "pipeline/strip/n_discard_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "register@nebula",
+    "fam": "nebula",
+    "title": "Register (pinned ref)",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Lines every frame up on the same stars.",
+     "ja": "すべてのフレームを同じ星で重ね合わせます。"
+    },
+    "title_ja": "位置合わせ",
+    "img": "pipeline/strip/n_register_nebula.jpg",
+    "imgL": "pipeline/strip/n_register_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stack@nebula",
+    "fam": "nebula",
+    "title": "Stack",
+    "cat": "stack",
+    "x": 1040.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Averages the frames into one deep, low-noise image.",
+     "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+    },
+    "title_ja": "スタック",
+    "img": "pipeline/strip/n_stack_nebula.jpg",
+    "imgL": "pipeline/strip/n_stack_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "bgext@nebula",
+    "fam": "nebula",
+    "title": "DBE - Dynamic Background Extraction",
+    "cat": "linear",
+    "x": 1040.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Takes out light pollution and sky gradients, keeping the object.",
+     "ja": "光害や空のムラを取り除き、天体は残します。"
+    },
+    "title_ja": "背景除去",
+    "img": "pipeline/strip/n_bgext_nebula.jpg",
+    "imgL": "pipeline/strip/n_bgext_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "pcc@nebula",
+    "fam": "nebula",
+    "title": "Plate solve + colour cal",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+     "ja": "写っている星のカタログの色から本当の色を決めます。"
+    },
+    "title_ja": "色の校正",
+    "img": "pipeline/strip/n_pcc_nebula.jpg",
+    "imgL": "pipeline/strip/n_pcc_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "sky_colour@nebula",
+    "fam": "nebula",
+    "title": "Dark-sky colour (linear)",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "per-target",
+    "brief": {
+     "en": "Makes the empty sky a neutral black.",
+     "ja": "何もない空を中性の黒にします。"
+    },
+    "title_ja": "空の色",
+    "img": "pipeline/strip/n_sky_colour_nebula.jpg",
+    "imgL": "pipeline/strip/n_sky_colour_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "denoise@nebula",
+    "fam": "nebula",
+    "title": "AI denoise (linear)",
+    "cat": "noise",
+    "x": 1640.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "AI noise reduction while the data is still linear.",
+     "ja": "データがリニアなうちにAIでノイズを減らします。"
+    },
+    "title_ja": "ノイズ除去",
+    "img": "pipeline/strip/n_denoise_nebula.jpg",
+    "imgL": "pipeline/strip/n_denoise_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stretch_prep@nebula",
+    "fam": "nebula",
+    "title": "Stretch prep (conditioner)",
+    "cat": "colour",
+    "x": 1640.0,
+    "y": 560.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Smooths colour noise before the stretch would amplify it.",
+     "ja": "ストレッチで増幅される前に色ノイズをならします。"
+    },
+    "title_ja": "色ノイズの平滑化"
+   },
+   {
+    "id": "stretch@nebula",
+    "fam": "nebula",
+    "title": "Colour smooth + stretch",
+    "cat": "stretch",
+    "x": 1940.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Brings the faint light up to where the eye can see it.",
+     "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+    },
+    "title_ja": "ストレッチ",
+    "img": "pipeline/strip/n_stretch_nebula.jpg",
+    "imgL": "pipeline/strip/n_stretch_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starnet@nebula",
+    "fam": "nebula",
+    "title": "StarNet split",
+    "cat": "split",
+    "x": 1940.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Separates the stars from the gas and dust so each is finished on its own.",
+     "ja": "星とガス・塵を分け、それぞれ別に仕上げます。"
+    },
+    "title_ja": "星の分離",
+    "img": "pipeline/strip/n_starnet_nebula.jpg",
+    "imgL": "pipeline/strip/n_starnet_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "carpet@nebula",
+    "fam": "nebula",
+    "title": "Star-layer carpet",
+    "cat": "split",
+    "x": 2240.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Tones the stars down so the object leads.",
+     "ja": "主役の天体が引き立つよう星を控えめにします。"
+    },
+    "title_ja": "星のバランス",
+    "img": "pipeline/strip/n_carpet_nebula.jpg",
+    "imgL": "pipeline/strip/n_carpet_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "star_limit@nebula",
+    "fam": "nebula",
+    "title": "Star colour limit (star layer)",
+    "cat": "split",
+    "x": 2540.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Gives stars colour without oversaturating them.",
+     "ja": "星に色を与えつつ、やりすぎないようにします。"
+    },
+    "title_ja": "星の色",
+    "img": "pipeline/strip/n_star_limit_nebula.jpg",
+    "imgL": "pipeline/strip/n_star_limit_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "star_dr@nebula",
+    "fam": "nebula",
+    "title": "Star dynamic range",
+    "cat": "split",
+    "x": 2840.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Keeps bright star cores round and unclipped.",
+     "ja": "明るい星の芯を丸く、飛ばないように保ちます。"
+    },
+    "title_ja": "星の芯",
+    "img": "pipeline/strip/n_star_dr_nebula.jpg",
+    "imgL": "pipeline/strip/n_star_dr_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "recombine@nebula",
+    "fam": "nebula",
+    "title": "Screen stars back (image combiner)",
+    "cat": "finish",
+    "x": 4640.0,
+    "y": 780.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Puts the stars back over the finished gas and dust.",
+     "ja": "仕上げたガスや塵の上に星を戻します。"
+    },
+    "title_ja": "再合成"
+   },
+   {
+    "id": "dual_band@nebula",
+    "fam": "nebula",
+    "title": "Dual-band bias (false colour)",
+    "cat": "colour",
+    "x": 2540.0,
+    "y": 780.0,
+    "w": 186,
+    "status": "planned",
+    "brief": {
+     "en": "Balances colour for photos taken through the light-pollution filter.",
+     "ja": "光害カットフィルターで撮った写真の色のバランスを整えます。"
+    },
+    "title_ja": "デュアルバンドの補正"
+   },
+   {
+    "id": "tone@nebula",
+    "fam": "nebula",
+    "title": "Tone solve",
+    "cat": "tone",
+    "x": 2840.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sets the object's brightness and contrast.",
+     "ja": "天体の明るさとコントラストを整えます。"
+    },
+    "title_ja": "トーン",
+    "img": "pipeline/strip/n_tone_nebula.jpg",
+    "imgL": "pipeline/strip/n_tone_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "blowout@nebula",
+    "fam": "nebula",
+    "title": "Blowout / core HDR",
+    "cat": "tone",
+    "x": 3140.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Keeps bright cores from burning out to white.",
+     "ja": "明るい中心部が白飛びしないようにします。"
+    },
+    "title_ja": "ハイライトの回復",
+    "img": "pipeline/strip/n_blowout_nebula.jpg",
+    "imgL": "pipeline/strip/n_blowout_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starless_sharpen@nebula",
+    "fam": "nebula",
+    "title": "Starless sharpen",
+    "cat": "finish",
+    "x": 4340.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sharpens structure in the gas and dust.",
+     "ja": "ガスや塵の構造をくっきりさせます。"
+    },
+    "title_ja": "ディテール",
+    "img": "pipeline/strip/n_starless_sharpen_nebula.jpg",
+    "imgL": "pipeline/strip/n_starless_sharpen_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "handback@nebula",
+    "fam": "nebula",
+    "title": "StarNet hand-back",
+    "cat": "split",
+    "x": 2240.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "Returns the bright core's own detail after the stretch.",
+     "ja": "ストレッチ後、明るい中心部の細部を戻します。"
+    },
+    "title_ja": "中心部の復元",
+    "img": "pipeline/strip/n_handback_nebula.jpg",
+    "imgL": "pipeline/strip/n_handback_nebula_l.jpg",
+    "pass": true
+   },
+   {
+    "id": "haze_relief@nebula",
+    "fam": "nebula",
+    "title": "Haze relief (round dust dots)",
+    "cat": "noise",
+    "x": 3440.0,
+    "y": 780.0,
+    "w": 186,
+    "status": "planned",
+    "brief": {
+     "en": "Lets halos around stars fall off cleanly into the sky.",
+     "ja": "星のまわりのにじみが空へきれいに消えるようにします。"
+    },
+    "title_ja": "ハロの軽減"
+   },
+   {
+    "id": "sat_prep@nebula",
+    "fam": "nebula",
+    "title": "Saturation prep (colour by value)",
+    "cat": "colour",
+    "x": 3740.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Cleans colour so saturation does not boost noise.",
+     "ja": "彩度を上げてもノイズが増えないよう色を整えます。"
+    },
+    "title_ja": "彩度の下準備",
+    "img": "pipeline/strip/n_sat_prep_nebula.jpg",
+    "imgL": "pipeline/strip/n_sat_prep_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "saturation@nebula",
+    "fam": "nebula",
+    "title": "Saturation",
+    "cat": "colour",
+    "x": 4040.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Brings out the object's natural colour.",
+     "ja": "天体本来の色を引き出します。"
+    },
+    "title_ja": "彩度",
+    "img": "pipeline/strip/n_saturation_nebula.jpg",
+    "imgL": "pipeline/strip/n_saturation_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "sharpen@nebula",
+    "fam": "nebula",
+    "title": "Sharpen",
+    "cat": "finish",
+    "x": 4940.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "A light final sharpen of the object.",
+     "ja": "仕上げに天体を軽くシャープにします。"
+    },
+    "title_ja": "シャープ",
+    "img": "pipeline/strip/n_sharpen_nebula.jpg",
+    "imgL": "pipeline/strip/n_sharpen_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "mscale_nr@nebula",
+    "fam": "nebula",
+    "title": "Multiscale noise reduction",
+    "cat": "noise",
+    "x": 4940.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Evens out the last blotchy noise in the sky.",
+     "ja": "空に残ったまだらなノイズをならします。"
+    },
+    "title_ja": "仕上げの平滑化",
+    "img": "pipeline/strip/n_mscale_nr_nebula.jpg",
+    "imgL": "pipeline/strip/n_mscale_nr_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "n2n@nebula",
+    "fam": "nebula",
+    "title": "DSND Filter",
+    "cat": "dev",
+    "x": 5240.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+     "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+    },
+    "title_ja": "DSND",
+    "img": "pipeline/strip/n_n2n_nebula.jpg",
+    "imgL": "pipeline/strip/n_n2n_nebula_l.jpg",
+    "pass": true
+   },
+   {
+    "id": "shrink@nebula",
+    "fam": "nebula",
+    "title": "Bin 2x2 -> 1 (final size)",
+    "cat": "output",
+    "x": 5240.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Processed at twice the size, then brought back down for clean edges.",
+     "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+    },
+    "title_ja": "リサンプル",
+    "img": "pipeline/strip/n_shrink_nebula.jpg",
+    "imgL": "pipeline/strip/n_shrink_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "output@nebula",
+    "fam": "nebula",
+    "title": "Render JPEG",
+    "cat": "output",
+    "x": 5540.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The finished image.",
+     "ja": "完成した画像。"
+    },
+    "title_ja": "出力",
+    "img": "pipeline/strip/n_output_nebula.jpg",
+    "imgL": "pipeline/strip/n_output_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "crop@nebula",
+    "fam": "nebula",
+    "title": "Border crop",
+    "cat": "output",
+    "x": 5540.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Trims edges only some frames covered, at the telescope's own shape.",
+     "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+    },
+    "title_ja": "トリミング",
+    "img": "pipeline/strip/n_crop_nebula.jpg",
+    "imgL": "pipeline/strip/n_crop_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "signature@nebula",
+    "fam": "nebula",
+    "title": "Signature",
+    "cat": "output",
+    "x": 5840.0,
+    "y": 780.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The photographer's signature on selected photos.",
+     "ja": "選んだ写真に撮影者のサインを入れます。"
+    },
+    "title_ja": "サイン",
+    "img": "pipeline/strip/n_signature_nebula.jpg",
+    "imgL": "pipeline/strip/n_signature_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "ship@nebula",
+    "fam": "nebula",
+    "title": "Ship to album",
+    "cat": "output",
+    "x": 5840.0,
+    "y": 560.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Into the album you are looking at.",
+     "ja": "今ご覧のアルバムへ。"
+    },
+    "title_ja": "アルバム",
+    "img": "pipeline/strip/n_ship_nebula.jpg",
+    "imgL": "pipeline/strip/n_ship_nebula_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "discard@cluster",
+    "fam": "cluster",
+    "title": "Sub organization",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Frames ruined by clouds or trees are set aside; thin cloud is kept and weighted.",
+     "ja": "雲や木で使えないフレームを除き、薄雲のフレームは重みをつけて使います。"
+    },
+    "title_ja": "サブの選別",
+    "img": "pipeline/strip/n_discard_cluster.jpg",
+    "imgL": "pipeline/strip/n_discard_cluster_l.jpg",
+    "pass": true
+   },
+   {
+    "id": "register@cluster",
+    "fam": "cluster",
+    "title": "Register (pinned ref)",
+    "cat": "stack",
+    "x": 740.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Lines every frame up on the same stars.",
+     "ja": "すべてのフレームを同じ星で重ね合わせます。"
+    },
+    "title_ja": "位置合わせ",
+    "img": "pipeline/strip/n_register_cluster.jpg",
+    "imgL": "pipeline/strip/n_register_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stack@cluster",
+    "fam": "cluster",
+    "title": "Stack",
+    "cat": "stack",
+    "x": 1040.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Averages the frames into one deep, low-noise image.",
+     "ja": "フレームを平均して、深くノイズの少ない一枚にします。"
+    },
+    "title_ja": "スタック",
+    "img": "pipeline/strip/n_stack_cluster.jpg",
+    "imgL": "pipeline/strip/n_stack_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "bgext@cluster",
+    "fam": "cluster",
+    "title": "DBE - Dynamic Background Extraction",
+    "cat": "linear",
+    "x": 1040.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Takes out light pollution and sky gradients, keeping the object.",
+     "ja": "光害や空のムラを取り除き、天体は残します。"
+    },
+    "title_ja": "背景除去",
+    "img": "pipeline/strip/n_bgext_cluster.jpg",
+    "imgL": "pipeline/strip/n_bgext_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "pcc@cluster",
+    "fam": "cluster",
+    "title": "Plate solve + colour cal",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Sets true colour from the catalogued colours of the stars in the frame.",
+     "ja": "写っている星のカタログの色から本当の色を決めます。"
+    },
+    "title_ja": "色の校正",
+    "img": "pipeline/strip/n_pcc_cluster.jpg",
+    "imgL": "pipeline/strip/n_pcc_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "sky_colour@cluster",
+    "fam": "cluster",
+    "title": "Dark-sky colour (linear)",
+    "cat": "colour",
+    "x": 1340.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "Makes the empty sky a neutral black.",
+     "ja": "何もない空を中性の黒にします。"
+    },
+    "title_ja": "空の色",
+    "img": "pipeline/strip/n_sky_colour_cluster.jpg",
+    "imgL": "pipeline/strip/n_sky_colour_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "denoise@cluster",
+    "fam": "cluster",
+    "title": "AI denoise (linear)",
+    "cat": "noise",
+    "x": 1640.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "AI noise reduction while the data is still linear.",
+     "ja": "データがリニアなうちにAIでノイズを減らします。"
+    },
+    "title_ja": "ノイズ除去",
+    "img": "pipeline/strip/n_denoise_cluster.jpg",
+    "imgL": "pipeline/strip/n_denoise_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "stretch_prep@cluster",
+    "fam": "cluster",
+    "title": "Stretch prep (conditioner)",
+    "cat": "colour",
+    "x": 1640.0,
+    "y": 1060.0,
+    "w": 186,
+    "status": "on",
+    "brief": {
+     "en": "Smooths colour noise before the stretch would amplify it.",
+     "ja": "ストレッチで増幅される前に色ノイズをならします。"
+    },
+    "title_ja": "色ノイズの平滑化"
+   },
+   {
+    "id": "stretch@cluster",
+    "fam": "cluster",
+    "title": "Colour smooth + stretch",
+    "cat": "stretch",
+    "x": 1940.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Brings the faint light up to where the eye can see it.",
+     "ja": "かすかな光を目に見える明るさまで持ち上げます。"
+    },
+    "title_ja": "ストレッチ",
+    "img": "pipeline/strip/n_stretch_cluster.jpg",
+    "imgL": "pipeline/strip/n_stretch_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starnet@cluster",
+    "fam": "cluster",
+    "title": "StarNet split",
+    "cat": "split",
+    "x": 1940.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "off",
+    "brief": {
+     "en": "Separates the stars from the gas and dust so each is finished on its own.",
+     "ja": "星とガス・塵を分け、それぞれ別に仕上げます。"
+    },
+    "title_ja": "星の分離",
+    "img": "pipeline/strip/n_starnet_cluster.jpg",
+    "imgL": "pipeline/strip/n_starnet_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "minimal@cluster",
+    "fam": "cluster",
+    "title": "Minimal finish",
+    "cat": "finish",
+    "x": 2240.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Tone, colour and smoothing for star fields, in one light pass.",
+     "ja": "星野のためのトーン・色・平滑化を軽く一度に行います。"
+    },
+    "title_ja": "仕上げ",
+    "img": "pipeline/strip/n_minimal_cluster.jpg",
+    "imgL": "pipeline/strip/n_minimal_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "starcolour@cluster",
+    "fam": "cluster",
+    "title": "Star colour limit",
+    "cat": "colour",
+    "x": 2240.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Gives stars colour without oversaturating them.",
+     "ja": "星に色を与えつつ、やりすぎないようにします。"
+    },
+    "title_ja": "星の色",
+    "img": "pipeline/strip/n_starcolour_cluster.jpg",
+    "imgL": "pipeline/strip/n_starcolour_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "n2n@cluster",
+    "fam": "cluster",
+    "title": "DSND Filter",
+    "cat": "dev",
+    "x": 2540.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Our own neural denoiser, trained on our own frames, removes the last fine grain.",
+     "ja": "自分たちのフレームで学習した独自のニューラルデノイザーで、最後の細かい粒子を取ります。"
+    },
+    "title_ja": "DSND",
+    "img": "pipeline/strip/n_n2n_cluster.jpg",
+    "imgL": "pipeline/strip/n_n2n_cluster_l.jpg",
+    "pass": true
+   },
+   {
+    "id": "shrink@cluster",
+    "fam": "cluster",
+    "title": "Bin 2x2 -> 1 (final size)",
+    "cat": "output",
+    "x": 2840.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Processed at twice the size, then brought back down for clean edges.",
+     "ja": "2倍の大きさで処理してから縮小し、輪郭をきれいにします。"
+    },
+    "title_ja": "リサンプル",
+    "img": "pipeline/strip/n_shrink_cluster.jpg",
+    "imgL": "pipeline/strip/n_shrink_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "output@cluster",
+    "fam": "cluster",
+    "title": "Render JPEG",
+    "cat": "output",
+    "x": 2840.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The finished image.",
+     "ja": "完成した画像。"
+    },
+    "title_ja": "出力",
+    "img": "pipeline/strip/n_output_cluster.jpg",
+    "imgL": "pipeline/strip/n_output_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "crop@cluster",
+    "fam": "cluster",
+    "title": "Border crop",
+    "cat": "output",
+    "x": 3140.0,
+    "y": 1060.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Trims edges only some frames covered, at the telescope's own shape.",
+     "ja": "一部のフレームしか写っていない端を、望遠鏡と同じ縦横比で切り取ります。"
+    },
+    "title_ja": "トリミング",
+    "img": "pipeline/strip/n_crop_cluster.jpg",
+    "imgL": "pipeline/strip/n_crop_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "signature@cluster",
+    "fam": "cluster",
+    "title": "Signature",
+    "cat": "output",
+    "x": 3140.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "The photographer's signature on selected photos.",
+     "ja": "選んだ写真に撮影者のサインを入れます。"
+    },
+    "title_ja": "サイン",
+    "img": "pipeline/strip/n_signature_cluster.jpg",
+    "imgL": "pipeline/strip/n_signature_cluster_l.jpg",
+    "pass": false
+   },
+   {
+    "id": "ship@cluster",
+    "fam": "cluster",
+    "title": "Ship to album",
+    "cat": "output",
+    "x": 3440.0,
+    "y": 1280.0,
+    "w": 236,
+    "status": "on",
+    "brief": {
+     "en": "Into the album you are looking at.",
+     "ja": "今ご覧のアルバムへ。"
+    },
+    "title_ja": "アルバム",
+    "img": "pipeline/strip/n_ship_cluster.jpg",
+    "imgL": "pipeline/strip/n_ship_cluster_l.jpg",
+    "pass": false
+   }
+  ],
+  "wires": [
+   {
+    "cls": "",
+    "d": "M240,682 L280,682"
+   },
+   {
+    "cls": "",
+    "d": "M480,682 L500,682"
+   },
+   {
+    "cls": "",
+    "d": "M700,704 L710,704 Q720,704 720,692 L720,74 Q720,62 730,62 L740,62"
+   },
+   {
+    "cls": "",
+    "d": "M840,210 L840,260"
+   },
+   {
+    "cls": "",
+    "d": "M940,282 L1040,282"
+   },
+   {
+    "cls": "",
+    "d": "M1140,260 L1140,210"
+   },
+   {
+    "cls": "",
+    "d": "M1240,62 L1340,62"
+   },
+   {
+    "cls": " off",
+    "d": "M1440,210 L1440,260"
+   },
+   {
+    "cls": " off",
+    "d": "M1540,282 L1640,282"
+   },
+   {
+    "cls": "",
+    "d": "M1740,260 L1740,210"
+   },
+   {
+    "cls": "",
+    "d": "M1840,62 L1940,62"
+   },
+   {
+    "cls": "",
+    "d": "M2040,210 L2040,260"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2140,304.5 L2176,304.5 Q2188,304.5 2188,292.5 L2188,74 Q2188,62 2200,62 L2240,62"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2440,62 L2540,62"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2740,62 L2840,62"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M3040,62 L4608,62 Q4620,62 4620,74 L4620,292.5 Q4620,304.5 4630,304.5 L4640,304.5"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M2140,330.5 L2200,330.5 Q2212,330.5 2212,318.5 L2212,294 Q2212,282 2224,282 L2240,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M2440,282 L2540,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M2740,282 L2840,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3040,282 L3140,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3340,282 L3440,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3640,282 L3740,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3940,282 L4040,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M4240,282 L4340,282"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M4540,282 L4588,282 Q4600,282 4600,294 L4600,318.5 Q4600,330.5 4612,330.5 L4640,330.5"
+   },
+   {
+    "cls": " off",
+    "d": "M5040,210 L5040,260"
+   },
+   {
+    "cls": " off",
+    "d": "M5140,282 L5240,282"
+   },
+   {
+    "cls": "",
+    "d": "M5340,260 L5340,210"
+   },
+   {
+    "cls": "",
+    "d": "M5440,62 L5540,62"
+   },
+   {
+    "cls": "",
+    "d": "M5640,210 L5640,260"
+   },
+   {
+    "cls": "",
+    "d": "M5740,282 L5840,282"
+   },
+   {
+    "cls": "",
+    "d": "M5940,260 L5940,210"
+   },
+   {
+    "cls": "",
+    "d": "M4840,282 L4888,282 Q4900,282 4900,270 L4900,74 Q4900,62 4912,62 L4940,62"
+   },
+   {
+    "cls": "",
+    "d": "M700,729 L710,729 Q720,729 720,717 L720,594 Q720,582 730,582 L740,582"
+   },
+   {
+    "cls": "",
+    "d": "M840,730 L840,780"
+   },
+   {
+    "cls": "",
+    "d": "M940,802 L1040,802"
+   },
+   {
+    "cls": "",
+    "d": "M1140,780 L1140,730"
+   },
+   {
+    "cls": "",
+    "d": "M1240,582 L1340,582"
+   },
+   {
+    "cls": "",
+    "d": "M1440,730 L1440,780"
+   },
+   {
+    "cls": "",
+    "d": "M1540,802 L1640,802"
+   },
+   {
+    "cls": "",
+    "d": "M1740,780 L1740,730"
+   },
+   {
+    "cls": "",
+    "d": "M1840,582 L1940,582"
+   },
+   {
+    "cls": "",
+    "d": "M2040,730 L2040,780"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2140,824.5 L2176,824.5 Q2188,824.5 2188,812.5 L2188,594 Q2188,582 2200,582 L2240,582"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2440,582 L2540,582"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M2740,582 L2840,582"
+   },
+   {
+    "cls": " lane-stars",
+    "d": "M3040,582 L4608,582 Q4620,582 4620,594 L4620,812.5 Q4620,824.5 4630,824.5 L4640,824.5"
+   },
+   {
+    "cls": " off lane-dust",
+    "d": "M2140,850.5 L2200,850.5 Q2212,850.5 2212,838.5 L2212,814 Q2212,802 2224,802 L2240,802"
+   },
+   {
+    "cls": " off lane-dust",
+    "d": "M2440,802 L2540,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M2740,802 L2840,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3040,802 L3140,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3340,802 L3440,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3640,802 L3740,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M3940,802 L4040,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M4240,802 L4340,802"
+   },
+   {
+    "cls": " lane-dust",
+    "d": "M4540,802 L4588,802 Q4600,802 4600,814 L4600,838.5 Q4600,850.5 4612,850.5 L4640,850.5"
+   },
+   {
+    "cls": " off",
+    "d": "M5040,730 L5040,780"
+   },
+   {
+    "cls": "",
+    "d": "M5140,802 L5240,802"
+   },
+   {
+    "cls": "",
+    "d": "M5340,780 L5340,730"
+   },
+   {
+    "cls": "",
+    "d": "M5440,582 L5540,582"
+   },
+   {
+    "cls": "",
+    "d": "M5640,730 L5640,780"
+   },
+   {
+    "cls": "",
+    "d": "M5740,802 L5840,802"
+   },
+   {
+    "cls": "",
+    "d": "M5940,780 L5940,730"
+   },
+   {
+    "cls": " off",
+    "d": "M4840,802 L4888,802 Q4900,802 4900,790 L4900,594 Q4900,582 4912,582 L4940,582"
+   },
+   {
+    "cls": "",
+    "d": "M700,754 L710,754 Q720,754 720,766 L720,1070 Q720,1082 730,1082 L740,1082"
+   },
+   {
+    "cls": "",
+    "d": "M840,1230 L840,1280"
+   },
+   {
+    "cls": "",
+    "d": "M940,1302 L1040,1302"
+   },
+   {
+    "cls": "",
+    "d": "M1140,1280 L1140,1230"
+   },
+   {
+    "cls": "",
+    "d": "M1240,1082 L1340,1082"
+   },
+   {
+    "cls": " off",
+    "d": "M1440,1230 L1440,1280"
+   },
+   {
+    "cls": " off",
+    "d": "M1540,1302 L1640,1302"
+   },
+   {
+    "cls": "",
+    "d": "M1740,1280 L1740,1230"
+   },
+   {
+    "cls": "",
+    "d": "M1840,1082 L1940,1082"
+   },
+   {
+    "cls": " off",
+    "d": "M2040,1230 L2040,1280"
+   },
+   {
+    "cls": " off",
+    "d": "M2140,1302 L2240,1302"
+   },
+   {
+    "cls": "",
+    "d": "M2340,1280 L2340,1230"
+   },
+   {
+    "cls": "",
+    "d": "M2740,1302 L2840,1302"
+   },
+   {
+    "cls": "",
+    "d": "M2940,1280 L2940,1230"
+   },
+   {
+    "cls": "",
+    "d": "M3040,1082 L3140,1082"
+   },
+   {
+    "cls": "",
+    "d": "M3240,1230 L3240,1280"
+   },
+   {
+    "cls": "",
+    "d": "M3340,1302 L3440,1302"
+   },
+   {
+    "cls": "",
+    "d": "M2440,1082 L2488,1082 Q2500,1082 2500,1094 L2500,1290 Q2500,1302 2512,1302 L2540,1302"
+   }
+  ],
+  "arrows": [
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(264.0,682.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(724.3,63.4) rotate(-22.3)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(840.0,244.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1024.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1140.0,226.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1324.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(1440.0,244.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(1624.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1740.0,226.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1924.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2040.0,244.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2224.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2524.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2824.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(4624.3,303.1) rotate(22.3)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(2224.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(2524.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(2824.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3124.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3424.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3724.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4024.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4324.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4624.0,330.5) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(5040.0,244.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(5224.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5340.0,226.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5524.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5640.0,244.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5824.0,282.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5940.0,226.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(4924.0,62.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(724.3,583.4) rotate(-22.3)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(840.0,764.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1024.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1140.0,746.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1324.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1440.0,764.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1624.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1740.0,746.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1924.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2040.0,764.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2224.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2524.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(2824.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(96, 165, 250)",
+    "op": "0.85",
+    "t": "translate(4624.3,823.1) rotate(22.3)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.25",
+    "t": "translate(2224.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.25",
+    "t": "translate(2524.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(2824.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3124.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3424.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(3724.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4024.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4324.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(248, 113, 113)",
+    "op": "0.85",
+    "t": "translate(4624.0,850.5) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(5040.0,764.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5224.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5340.0,746.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5524.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5640.0,764.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5824.0,802.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(5940.0,746.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(4924.0,582.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(724.3,1080.6) rotate(22.3)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(840.0,1264.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1024.0,1302.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1140.0,1246.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1324.0,1082.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(1440.0,1264.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(1624.0,1302.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1740.0,1246.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(1924.0,1082.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(2040.0,1264.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.25",
+    "t": "translate(2224.0,1302.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2340.0,1246.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2824.0,1302.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2940.0,1246.0) rotate(-90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(3124.0,1082.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(3240.0,1264.0) rotate(90.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(3424.0,1302.0) rotate(0.0)"
+   },
+   {
+    "fill": "rgb(140, 150, 200)",
+    "op": "0.85",
+    "t": "translate(2524.0,1302.0) rotate(0.0)"
+   }
+  ],
+  "boxes": [
+   {
+    "title": "Galaxy fork",
+    "x": 700.0,
+    "y": -20.0,
+    "w": 5442.0,
+    "h": 470.0
+   },
+   {
+    "title": "Nebula fork",
+    "x": 700.0,
+    "y": 500.0,
+    "w": 5442.0,
+    "h": 470.0
+   },
+   {
+    "title": "Cluster fork",
+    "x": 704.066,
+    "y": 1003.74,
+    "w": 3042.0,
+    "h": 470.0
+   }
+  ],
+  "lanes": [
+   {
+    "kind": "stars",
+    "x": 2224.0,
+    "y": 12.0,
+    "w": 832.0,
+    "h": 214.0
+   },
+   {
+    "kind": "dust",
+    "x": 2224.0,
+    "y": 232.0,
+    "w": 2332.0,
+    "h": 214.0
+   },
+   {
+    "kind": "stars",
+    "x": 2224.0,
+    "y": 532.0,
+    "w": 832.0,
+    "h": 214.0
+   },
+   {
+    "kind": "dust",
+    "x": 2224.0,
+    "y": 752.0,
+    "w": 2332.0,
+    "h": 214.0
+   }
+  ],
+  "photos": {
+   "galaxy": "M31",
+   "nebula": "M8",
+   "cluster": "NGC869"
+  }
+ },
+ "editor": {
+  "img": "pipeline/editor.jpg",
+  "w": 6222,
+  "h": 1650,
+  "rects": {
+   "subs": [
+    60,
+    776,
+    200,
+    170
+   ],
+   "platesolve": [
+    300,
+    776,
+    200,
+    170
+   ],
+   "category": [
+    520,
+    776,
+    200,
+    129
+   ],
+   "discard@galaxy": [
+    760,
+    156,
+    200,
+    170
+   ],
+   "register@galaxy": [
+    760,
+    376,
+    200,
+    170
+   ],
+   "stack@galaxy": [
+    1060,
+    376,
+    200,
+    170
+   ],
+   "bgext@galaxy": [
+    1060,
+    156,
+    200,
+    170
+   ],
+   "pcc@galaxy": [
+    1360,
+    156,
+    200,
+    170
+   ],
+   "sky_colour@galaxy": [
+    1360,
+    376,
+    200,
+    170
+   ],
+   "denoise@galaxy": [
+    1660,
+    376,
+    200,
+    170
+   ],
+   "stretch_prep@galaxy": [
+    1660,
+    156,
+    200,
+    170
+   ],
+   "stretch@galaxy": [
+    1960,
+    156,
+    200,
+    170
+   ],
+   "starnet@galaxy": [
+    1960,
+    376,
+    200,
+    170
+   ],
+   "carpet@galaxy": [
+    2260,
+    156,
+    200,
+    170
+   ],
+   "star_limit@galaxy": [
+    2560,
+    156,
+    200,
+    170
+   ],
+   "star_dr@galaxy": [
+    2860,
+    156,
+    200,
+    170
+   ],
+   "recombine@galaxy": [
+    4660,
+    376,
+    200,
+    170
+   ],
+   "dual_band@galaxy": [
+    2560,
+    376,
+    200,
+    170
+   ],
+   "tone@galaxy": [
+    2860,
+    376,
+    200,
+    170
+   ],
+   "blowout@galaxy": [
+    3160,
+    376,
+    200,
+    170
+   ],
+   "starless_sharpen@galaxy": [
+    4360,
+    376,
+    200,
+    170
+   ],
+   "handback@galaxy": [
+    2260,
+    376,
+    200,
+    170
+   ],
+   "haze_relief@galaxy": [
+    3460,
+    376,
+    200,
+    170
+   ],
+   "sat_prep@galaxy": [
+    3760,
+    376,
+    200,
+    170
+   ],
+   "saturation@galaxy": [
+    4060,
+    376,
+    200,
+    170
+   ],
+   "sharpen@galaxy": [
+    4960,
+    156,
+    200,
+    170
+   ],
+   "mscale_nr@galaxy": [
+    4960,
+    376,
+    200,
+    170
+   ],
+   "n2n@galaxy": [
+    5260,
+    376,
+    200,
+    170
+   ],
+   "shrink@galaxy": [
+    5260,
+    156,
+    200,
+    170
+   ],
+   "output@galaxy": [
+    5560,
+    156,
+    200,
+    170
+   ],
+   "crop@galaxy": [
+    5560,
+    376,
+    200,
+    170
+   ],
+   "signature@galaxy": [
+    5860,
+    376,
+    200,
+    170
+   ],
+   "ship@galaxy": [
+    5860,
+    156,
+    200,
+    170
+   ],
+   "discard@nebula": [
+    760,
+    676,
+    200,
+    170
+   ],
+   "register@nebula": [
+    760,
+    896,
+    200,
+    170
+   ],
+   "stack@nebula": [
+    1060,
+    896,
+    200,
+    170
+   ],
+   "bgext@nebula": [
+    1060,
+    676,
+    200,
+    170
+   ],
+   "pcc@nebula": [
+    1360,
+    676,
+    200,
+    170
+   ],
+   "sky_colour@nebula": [
+    1360,
+    896,
+    200,
+    170
+   ],
+   "denoise@nebula": [
+    1660,
+    896,
+    200,
+    170
+   ],
+   "stretch_prep@nebula": [
+    1660,
+    676,
+    200,
+    170
+   ],
+   "stretch@nebula": [
+    1960,
+    676,
+    200,
+    170
+   ],
+   "starnet@nebula": [
+    1960,
+    896,
+    200,
+    170
+   ],
+   "carpet@nebula": [
+    2260,
+    676,
+    200,
+    170
+   ],
+   "star_limit@nebula": [
+    2560,
+    676,
+    200,
+    170
+   ],
+   "star_dr@nebula": [
+    2860,
+    676,
+    200,
+    170
+   ],
+   "recombine@nebula": [
+    4660,
+    896,
+    200,
+    170
+   ],
+   "dual_band@nebula": [
+    2560,
+    896,
+    200,
+    170
+   ],
+   "tone@nebula": [
+    2860,
+    896,
+    200,
+    170
+   ],
+   "blowout@nebula": [
+    3160,
+    896,
+    200,
+    170
+   ],
+   "starless_sharpen@nebula": [
+    4360,
+    896,
+    200,
+    170
+   ],
+   "handback@nebula": [
+    2260,
+    896,
+    200,
+    170
+   ],
+   "haze_relief@nebula": [
+    3460,
+    896,
+    200,
+    170
+   ],
+   "sat_prep@nebula": [
+    3760,
+    896,
+    200,
+    170
+   ],
+   "saturation@nebula": [
+    4060,
+    896,
+    200,
+    170
+   ],
+   "sharpen@nebula": [
+    4960,
+    676,
+    200,
+    170
+   ],
+   "mscale_nr@nebula": [
+    4960,
+    896,
+    200,
+    170
+   ],
+   "n2n@nebula": [
+    5260,
+    896,
+    200,
+    170
+   ],
+   "shrink@nebula": [
+    5260,
+    676,
+    200,
+    170
+   ],
+   "output@nebula": [
+    5560,
+    676,
+    200,
+    170
+   ],
+   "crop@nebula": [
+    5560,
+    896,
+    200,
+    170
+   ],
+   "signature@nebula": [
+    5860,
+    896,
+    200,
+    170
+   ],
+   "ship@nebula": [
+    5860,
+    676,
+    200,
+    170
+   ],
+   "discard@cluster": [
+    760,
+    1176,
+    200,
+    170
+   ],
+   "register@cluster": [
+    760,
+    1396,
+    200,
+    170
+   ],
+   "stack@cluster": [
+    1060,
+    1396,
+    200,
+    170
+   ],
+   "bgext@cluster": [
+    1060,
+    1176,
+    200,
+    170
+   ],
+   "pcc@cluster": [
+    1360,
+    1176,
+    200,
+    170
+   ],
+   "sky_colour@cluster": [
+    1360,
+    1396,
+    200,
+    170
+   ],
+   "denoise@cluster": [
+    1660,
+    1396,
+    200,
+    170
+   ],
+   "stretch_prep@cluster": [
+    1660,
+    1176,
+    200,
+    170
+   ],
+   "stretch@cluster": [
+    1960,
+    1176,
+    200,
+    170
+   ],
+   "starnet@cluster": [
+    1960,
+    1396,
+    200,
+    170
+   ],
+   "minimal@cluster": [
+    2260,
+    1396,
+    200,
+    170
+   ],
+   "starcolour@cluster": [
+    2260,
+    1176,
+    200,
+    170
+   ],
+   "n2n@cluster": [
+    2560,
+    1396,
+    200,
+    170
+   ],
+   "shrink@cluster": [
+    2860,
+    1396,
+    200,
+    170
+   ],
+   "output@cluster": [
+    2860,
+    1176,
+    200,
+    170
+   ],
+   "crop@cluster": [
+    3160,
+    1176,
+    200,
+    170
+   ],
+   "signature@cluster": [
+    3160,
+    1396,
+    200,
+    170
+   ],
+   "ship@cluster": [
+    3460,
+    1396,
+    200,
+    170
+   ]
+  }
+ }
+}
