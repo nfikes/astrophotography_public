@@ -1,0 +1,93 @@
+{
+ "rule": "signed photos whose subject's major axis is at least 15% of the frame's short side (owner 2026-12-14)",
+ "heroes": [
+  {
+   "src": "photos/hero_1.jpg",
+   "caps": "photos/NGC6960_3.jpg",
+   "obj": "NGC6960",
+   "name": "Western Veil Nebula",
+   "frac": 1.75,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_2.jpg",
+   "caps": "photos/M31_1.jpg",
+   "obj": "M31",
+   "name": "Andromeda Galaxy",
+   "frac": 1.482,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_3.jpg",
+   "caps": "photos/M24_3.jpg",
+   "obj": "M24",
+   "name": "Sagittarius Star Cloud",
+   "frac": 1.0,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_4.jpg",
+   "caps": "photos/NGC7000_2.jpg",
+   "obj": "NGC7000",
+   "name": "North America Nebula",
+   "frac": 1.0,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_5.jpg",
+   "caps": "photos/M45_1.jpg",
+   "obj": "M45",
+   "name": "Pleiades",
+   "frac": 0.917,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_6.jpg",
+   "caps": "photos/IC434_1.jpg",
+   "obj": "IC434",
+   "name": "Horsehead Nebula (in IC 434)",
+   "frac": 0.789,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_7.jpg",
+   "caps": "photos/M42_1.jpg",
+   "obj": "M42",
+   "name": "Orion Nebula",
+   "frac": 0.75,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_8.jpg",
+   "caps": "photos/NGC2244_1.jpg",
+   "obj": "NGC2244",
+   "name": "Rosette Cluster",
+   "frac": 0.667,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_9.jpg",
+   "caps": "photos/M33_1.jpg",
+   "obj": "M33",
+   "name": "Triangulum Galaxy",
+   "frac": 0.517,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_10.jpg",
+   "caps": "photos/M8_1.jpg",
+   "obj": "M8",
+   "name": "Lagoon Nebula",
+   "frac": 0.375,
+   "turned": true
+  },
+  {
+   "src": "photos/hero_11.jpg",
+   "caps": "photos/M35_2.jpg",
+   "obj": "M35",
+   "name": "M35",
+   "frac": 0.2,
+   "turned": true
+  }
+ ]
+}

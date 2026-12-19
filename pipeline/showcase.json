@@ -1,0 +1,75 @@
+{
+ "byObjId": {
+  "M8": {
+   "objName": "M 8",
+   "note": "Identical stack recipe and identical conditioning at every step; the only difference is how many exposures went in. The noise balance and the AI denoiser are switched off, because both would smooth the shallow steps harder and hide the very difference this is here to show.",
+   "curve": {
+    "gains": [
+     0.9108346104621887,
+     1.027137041091919,
+     1.07697594165802
+    ],
+    "black": 0.0017331531227566302,
+    "midtone": 0.010842011058660565
+   },
+   "steps": [
+    {
+     "requested_min": 1,
+     "achieved_min": 1.0,
+     "frames": 3,
+     "path": "pipeline/showcase/M8_1min.jpg",
+     "sky": 0.0392,
+     "sky_noise": 0.02907
+    },
+    {
+     "requested_min": 10,
+     "achieved_min": 10.0,
+     "frames": 30,
+     "path": "pipeline/showcase/M8_10min.jpg",
+     "sky": 0.0431,
+     "sky_noise": 0.02326
+    },
+    {
+     "requested_min": 30,
+     "achieved_min": 30.0,
+     "frames": 90,
+     "path": "pipeline/showcase/M8_30min.jpg",
+     "sky": 0.0471,
+     "sky_noise": 0.02326
+    },
+    {
+     "requested_min": 60,
+     "achieved_min": 60.0,
+     "frames": 180,
+     "path": "pipeline/showcase/M8_60min.jpg",
+     "sky": 0.051,
+     "sky_noise": 0.02326
+    },
+    {
+     "requested_min": 120,
+     "achieved_min": 116.3,
+     "frames": 349,
+     "path": "pipeline/showcase/M8_120min.jpg",
+     "sky": 0.051,
+     "sky_noise": 0.01744
+    },
+    {
+     "requested_min": 300,
+     "achieved_min": 294.7,
+     "frames": 884,
+     "path": "pipeline/showcase/M8_300min.jpg",
+     "sky": 0.0549,
+     "sky_noise": 0.01744
+    },
+    {
+     "requested_min": 589,
+     "achieved_min": 570.7,
+     "frames": 1831,
+     "path": "pipeline/showcase/M8_589min.jpg",
+     "sky": 0.0549,
+     "sky_noise": 0.01744
+    }
+   ]
+  }
+ }
+}

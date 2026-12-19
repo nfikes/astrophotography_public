@@ -1,0 +1,737 @@
+{
+ "forks": {
+  "cluster": {
+   "code": "C",
+   "nodes": {
+    "bgext": {
+     "file": "pipeline/anim/C/bgext.gif",
+     "ms": 8800
+    },
+    "crop": {
+     "file": "pipeline/anim/C/crop.gif",
+     "ms": 4000
+    },
+    "denoise": {
+     "file": "pipeline/anim/C/denoise.gif",
+     "ms": 4000
+    },
+    "discard": {
+     "file": "pipeline/anim/C/discard.gif",
+     "ms": 4000
+    },
+    "final_denoise": {
+     "file": "pipeline/anim/C/final_denoise.gif",
+     "ms": 4000
+    },
+    "minimal": {
+     "file": "pipeline/anim/C/minimal.gif",
+     "ms": 4000
+    },
+    "n2n": {
+     "file": "pipeline/anim/C/n2n.gif",
+     "ms": 5200
+    },
+    "output": {
+     "file": "pipeline/anim/C/output.gif",
+     "ms": 4000
+    },
+    "pcc": {
+     "file": "pipeline/anim/C/pcc.gif",
+     "ms": 4000
+    },
+    "platesolve": {
+     "file": "pipeline/anim/C/platesolve.gif",
+     "ms": 5600
+    },
+    "register": {
+     "file": "pipeline/anim/C/register.gif",
+     "ms": 4000
+    },
+    "ship": {
+     "file": "pipeline/anim/C/ship.gif",
+     "ms": 4000
+    },
+    "signature": {
+     "file": "pipeline/anim/C/signature.gif",
+     "ms": 8000
+    },
+    "sky_colour": {
+     "file": "pipeline/anim/C/sky_colour.gif",
+     "ms": 4000
+    },
+    "stack": {
+     "file": "pipeline/anim/C/stack.gif",
+     "ms": 4000
+    },
+    "star_gaia": {
+     "file": "pipeline/anim/C/star_gaia.gif",
+     "ms": 4000
+    },
+    "starcolour": {
+     "file": "pipeline/anim/C/starcolour.gif",
+     "ms": 4000
+    },
+    "stretch": {
+     "file": "pipeline/anim/C/stretch.gif",
+     "ms": 4000
+    },
+    "stretch_prep": {
+     "file": "pipeline/anim/C/stretch_prep.gif",
+     "ms": 4000
+    },
+    "subs": {
+     "file": "pipeline/anim/C/subs.gif",
+     "ms": 4000
+    }
+   },
+   "order": [
+    "subs",
+    "platesolve",
+    "category",
+    "discard@cluster",
+    "register@cluster",
+    "stack@cluster",
+    "bgext@cluster",
+    "pcc@cluster",
+    "denoise@cluster",
+    "stretch_prep@cluster",
+    "stretch@cluster",
+    "minimal@cluster",
+    "starcolour@cluster",
+    "n2n@cluster",
+    "star_gaia@cluster",
+    "output@cluster",
+    "crop@cluster",
+    "signature@cluster",
+    "ship@cluster"
+   ],
+   "steps": [
+    [
+     "subs"
+    ],
+    [
+     "platesolve"
+    ],
+    [
+     "category"
+    ],
+    [
+     "discard@cluster"
+    ],
+    [
+     "register@cluster"
+    ],
+    [
+     "stack@cluster"
+    ],
+    [
+     "bgext@cluster"
+    ],
+    [
+     "pcc@cluster"
+    ],
+    [
+     "denoise@cluster"
+    ],
+    [
+     "stretch_prep@cluster"
+    ],
+    [
+     "stretch@cluster"
+    ],
+    [
+     "minimal@cluster"
+    ],
+    [
+     "starcolour@cluster"
+    ],
+    [
+     "n2n@cluster"
+    ],
+    [
+     "star_gaia@cluster"
+    ],
+    [
+     "output@cluster"
+    ],
+    [
+     "crop@cluster"
+    ],
+    [
+     "signature@cluster"
+    ],
+    [
+     "ship@cluster"
+    ]
+   ]
+  },
+  "galaxy": {
+   "code": "G",
+   "nodes": {
+    "bgext": {
+     "file": "pipeline/anim/G/bgext.gif",
+     "ms": 8800
+    },
+    "blowout": {
+     "file": "pipeline/anim/G/blowout.gif",
+     "ms": 4000
+    },
+    "carpet": {
+     "file": "pipeline/anim/G/carpet.gif",
+     "ms": 4000
+    },
+    "colour_bias": {
+     "file": "pipeline/anim/G/colour_bias.gif",
+     "ms": 4000
+    },
+    "continuum_subtraction": {
+     "file": "pipeline/anim/G/continuum_subtraction.gif",
+     "ms": 4000
+    },
+    "crop": {
+     "file": "pipeline/anim/G/crop.gif",
+     "ms": 4000
+    },
+    "deconv": {
+     "file": "pipeline/anim/G/deconv.gif",
+     "ms": 4000
+    },
+    "denoise": {
+     "file": "pipeline/anim/G/denoise.gif",
+     "ms": 4000
+    },
+    "discard": {
+     "file": "pipeline/anim/G/discard.gif",
+     "ms": 4000
+    },
+    "filter_combine": {
+     "file": "pipeline/anim/G/filter_combine.gif",
+     "ms": 4000
+    },
+    "filter_conditioner": {
+     "file": "pipeline/anim/G/filter_conditioner.gif",
+     "ms": 4000
+    },
+    "filter_split": {
+     "file": "pipeline/anim/G/filter_split.gif",
+     "ms": 4000
+    },
+    "galaxy_light_correction": {
+     "file": "pipeline/anim/G/galaxy_light_correction.gif",
+     "ms": 4000
+    },
+    "handback": {
+     "file": "pipeline/anim/G/handback.gif",
+     "ms": 4000
+    },
+    "haze_relief": {
+     "file": "pipeline/anim/G/haze_relief.gif",
+     "ms": 4000
+    },
+    "n2n": {
+     "file": "pipeline/anim/G/n2n.gif",
+     "ms": 5200
+    },
+    "output": {
+     "file": "pipeline/anim/G/output.gif",
+     "ms": 4000
+    },
+    "pcc": {
+     "file": "pipeline/anim/G/pcc.gif",
+     "ms": 4000
+    },
+    "platesolve": {
+     "file": "pipeline/anim/G/platesolve.gif",
+     "ms": 5600
+    },
+    "recombine": {
+     "file": "pipeline/anim/G/recombine.gif",
+     "ms": 4000
+    },
+    "register": {
+     "file": "pipeline/anim/G/register.gif",
+     "ms": 4000
+    },
+    "sat_prep": {
+     "file": "pipeline/anim/G/sat_prep.gif",
+     "ms": 4000
+    },
+    "saturation": {
+     "file": "pipeline/anim/G/saturation.gif",
+     "ms": 4000
+    },
+    "sharpen": {
+     "file": "pipeline/anim/G/sharpen.gif",
+     "ms": 4000
+    },
+    "ship": {
+     "file": "pipeline/anim/G/ship.gif",
+     "ms": 4000
+    },
+    "signature": {
+     "file": "pipeline/anim/G/signature.gif",
+     "ms": 8000
+    },
+    "stack": {
+     "file": "pipeline/anim/G/stack.gif",
+     "ms": 4000
+    },
+    "star_dr": {
+     "file": "pipeline/anim/G/star_dr.gif",
+     "ms": 4000
+    },
+    "star_gaia": {
+     "file": "pipeline/anim/G/star_gaia.gif",
+     "ms": 4000
+    },
+    "star_limit": {
+     "file": "pipeline/anim/G/star_limit.gif",
+     "ms": 4000
+    },
+    "starless_sharpen": {
+     "file": "pipeline/anim/G/starless_sharpen.gif",
+     "ms": 4000
+    },
+    "starnet": {
+     "file": "pipeline/anim/G/starnet.gif",
+     "ms": 4000
+    },
+    "stretch": {
+     "file": "pipeline/anim/G/stretch.gif",
+     "ms": 4000
+    },
+    "stretch_prep": {
+     "file": "pipeline/anim/G/stretch_prep.gif",
+     "ms": 4000
+    },
+    "subs": {
+     "file": "pipeline/anim/G/subs.gif",
+     "ms": 4000
+    },
+    "tone": {
+     "file": "pipeline/anim/G/tone.gif",
+     "ms": 4000
+    }
+   },
+   "order": [
+    "subs",
+    "platesolve",
+    "category",
+    "discard@galaxy",
+    "filter_split@galaxy",
+    "register@galaxy",
+    "stack_2@galaxy",
+    "continuum_subtraction@galaxy",
+    "stack@galaxy",
+    "filter_conditioner@galaxy",
+    "galaxy_light_correction@galaxy",
+    "filter_combine@galaxy",
+    "bgext@galaxy",
+    "pcc@galaxy",
+    "denoise@galaxy",
+    "stretch_prep@galaxy",
+    "stretch@galaxy",
+    "starnet@galaxy",
+    "carpet@galaxy",
+    "handback@galaxy",
+    "tone@galaxy",
+    "star_limit@galaxy",
+    "blowout@galaxy",
+    "haze_relief@galaxy",
+    "star_dr@galaxy",
+    "sat_prep@galaxy",
+    "saturation@galaxy",
+    "starless_sharpen@galaxy",
+    "recombine@galaxy",
+    "final_denoise@galaxy",
+    "sharpen@galaxy",
+    "n2n@galaxy",
+    "star_gaia@galaxy",
+    "output@galaxy",
+    "crop@galaxy",
+    "signature@galaxy",
+    "ship@galaxy"
+   ],
+   "steps": [
+    [
+     "subs"
+    ],
+    [
+     "platesolve"
+    ],
+    [
+     "category"
+    ],
+    [
+     "discard@galaxy"
+    ],
+    [
+     "filter_split@galaxy"
+    ],
+    [
+     "register@galaxy",
+     "stack_2@galaxy"
+    ],
+    [
+     "stack@galaxy",
+     "filter_conditioner@galaxy"
+    ],
+    [
+     "continuum_subtraction@galaxy"
+    ],
+    [
+     "galaxy_light_correction@galaxy"
+    ],
+    [
+     "filter_combine@galaxy"
+    ],
+    [
+     "bgext@galaxy"
+    ],
+    [
+     "pcc@galaxy"
+    ],
+    [
+     "denoise@galaxy"
+    ],
+    [
+     "stretch_prep@galaxy"
+    ],
+    [
+     "stretch@galaxy"
+    ],
+    [
+     "starnet@galaxy"
+    ],
+    [
+     "carpet@galaxy",
+     "handback@galaxy"
+    ],
+    [
+     "star_limit@galaxy",
+     "tone@galaxy"
+    ],
+    [
+     "star_dr@galaxy",
+     "blowout@galaxy"
+    ],
+    [
+     "haze_relief@galaxy"
+    ],
+    [
+     "sat_prep@galaxy"
+    ],
+    [
+     "saturation@galaxy"
+    ],
+    [
+     "starless_sharpen@galaxy"
+    ],
+    [
+     "recombine@galaxy"
+    ],
+    [
+     "final_denoise@galaxy"
+    ],
+    [
+     "sharpen@galaxy"
+    ],
+    [
+     "n2n@galaxy"
+    ],
+    [
+     "star_gaia@galaxy"
+    ],
+    [
+     "output@galaxy"
+    ],
+    [
+     "crop@galaxy"
+    ],
+    [
+     "signature@galaxy"
+    ],
+    [
+     "ship@galaxy"
+    ]
+   ]
+  },
+  "nebula": {
+   "code": "N",
+   "nodes": {
+    "bgext": {
+     "file": "pipeline/anim/N/bgext.gif",
+     "ms": 8800
+    },
+    "blowout": {
+     "file": "pipeline/anim/N/blowout.gif",
+     "ms": 4000
+    },
+    "carpet": {
+     "file": "pipeline/anim/N/carpet.gif",
+     "ms": 4000
+    },
+    "crop": {
+     "file": "pipeline/anim/N/crop.gif",
+     "ms": 4000
+    },
+    "denoise": {
+     "file": "pipeline/anim/N/denoise.gif",
+     "ms": 4000
+    },
+    "discard": {
+     "file": "pipeline/anim/N/discard.gif",
+     "ms": 4000
+    },
+    "dual_band": {
+     "file": "pipeline/anim/N/dual_band.gif",
+     "ms": 4000
+    },
+    "filter_combine": {
+     "file": "pipeline/anim/N/filter_combine.gif",
+     "ms": 4000
+    },
+    "filter_conditioner": {
+     "file": "pipeline/anim/N/filter_conditioner.gif",
+     "ms": 4000
+    },
+    "filter_split": {
+     "file": "pipeline/anim/N/filter_split.gif",
+     "ms": 4000
+    },
+    "final_denoise": {
+     "file": "pipeline/anim/N/final_denoise.gif",
+     "ms": 4000
+    },
+    "handback": {
+     "file": "pipeline/anim/N/handback.gif",
+     "ms": 4000
+    },
+    "haze_relief": {
+     "file": "pipeline/anim/N/haze_relief.gif",
+     "ms": 4000
+    },
+    "mscale_nr": {
+     "file": "pipeline/anim/N/mscale_nr.gif",
+     "ms": 6400
+    },
+    "n2n": {
+     "file": "pipeline/anim/N/n2n.gif",
+     "ms": 5200
+    },
+    "output": {
+     "file": "pipeline/anim/N/output.gif",
+     "ms": 4000
+    },
+    "pcc": {
+     "file": "pipeline/anim/N/pcc.gif",
+     "ms": 4000
+    },
+    "platesolve": {
+     "file": "pipeline/anim/N/platesolve.gif",
+     "ms": 5600
+    },
+    "recombine": {
+     "file": "pipeline/anim/N/recombine.gif",
+     "ms": 4000
+    },
+    "register": {
+     "file": "pipeline/anim/N/register.gif",
+     "ms": 4000
+    },
+    "sat_prep": {
+     "file": "pipeline/anim/N/sat_prep.gif",
+     "ms": 4000
+    },
+    "saturation": {
+     "file": "pipeline/anim/N/saturation.gif",
+     "ms": 4000
+    },
+    "sharpen": {
+     "file": "pipeline/anim/N/sharpen.gif",
+     "ms": 4000
+    },
+    "ship": {
+     "file": "pipeline/anim/N/ship.gif",
+     "ms": 4000
+    },
+    "signature": {
+     "file": "pipeline/anim/N/signature.gif",
+     "ms": 8000
+    },
+    "sky_colour": {
+     "file": "pipeline/anim/N/sky_colour.gif",
+     "ms": 4000
+    },
+    "stack": {
+     "file": "pipeline/anim/N/stack.gif",
+     "ms": 4000
+    },
+    "star_dr": {
+     "file": "pipeline/anim/N/star_dr.gif",
+     "ms": 4000
+    },
+    "star_gaia": {
+     "file": "pipeline/anim/N/star_gaia.gif",
+     "ms": 4000
+    },
+    "star_limit": {
+     "file": "pipeline/anim/N/star_limit.gif",
+     "ms": 4000
+    },
+    "starless_sharpen": {
+     "file": "pipeline/anim/N/starless_sharpen.gif",
+     "ms": 4000
+    },
+    "starnet": {
+     "file": "pipeline/anim/N/starnet.gif",
+     "ms": 4000
+    },
+    "stretch": {
+     "file": "pipeline/anim/N/stretch.gif",
+     "ms": 4000
+    },
+    "stretch_prep": {
+     "file": "pipeline/anim/N/stretch_prep.gif",
+     "ms": 4000
+    },
+    "subs": {
+     "file": "pipeline/anim/N/subs.gif",
+     "ms": 4000
+    },
+    "tone": {
+     "file": "pipeline/anim/N/tone.gif",
+     "ms": 4000
+    }
+   },
+   "order": [
+    "subs",
+    "platesolve",
+    "category",
+    "discard@nebula",
+    "filter_split@nebula",
+    "stack_2@nebula",
+    "register@nebula",
+    "filter_conditioner@nebula",
+    "stack@nebula",
+    "filter_combine@nebula",
+    "bgext@nebula",
+    "dual_band@nebula",
+    "pcc@nebula",
+    "sky_colour@nebula",
+    "denoise@nebula",
+    "stretch_prep@nebula",
+    "stretch@nebula",
+    "starnet@nebula",
+    "tone@nebula",
+    "carpet@nebula",
+    "blowout@nebula",
+    "sat_prep@nebula",
+    "star_limit@nebula",
+    "saturation@nebula",
+    "starless_sharpen@nebula",
+    "star_dr@nebula",
+    "recombine@nebula",
+    "mscale_nr@nebula",
+    "n2n@nebula",
+    "star_gaia@nebula",
+    "output@nebula",
+    "crop@nebula",
+    "signature@nebula",
+    "ship@nebula"
+   ],
+   "steps": [
+    [
+     "subs"
+    ],
+    [
+     "platesolve"
+    ],
+    [
+     "category"
+    ],
+    [
+     "discard@nebula"
+    ],
+    [
+     "filter_split@nebula"
+    ],
+    [
+     "stack_2@nebula",
+     "register@nebula"
+    ],
+    [
+     "filter_conditioner@nebula",
+     "stack@nebula"
+    ],
+    [
+     "filter_combine@nebula",
+     "dual_band@nebula"
+    ],
+    [
+     "bgext@nebula"
+    ],
+    [
+     "pcc@nebula"
+    ],
+    [
+     "sky_colour@nebula"
+    ],
+    [
+     "denoise@nebula"
+    ],
+    [
+     "stretch_prep@nebula"
+    ],
+    [
+     "stretch@nebula"
+    ],
+    [
+     "starnet@nebula"
+    ],
+    [
+     "carpet@nebula",
+     "tone@nebula"
+    ],
+    [
+     "star_limit@nebula",
+     "blowout@nebula"
+    ],
+    [
+     "star_dr@nebula",
+     "sat_prep@nebula"
+    ],
+    [
+     "saturation@nebula"
+    ],
+    [
+     "starless_sharpen@nebula"
+    ],
+    [
+     "recombine@nebula"
+    ],
+    [
+     "mscale_nr@nebula"
+    ],
+    [
+     "n2n@nebula"
+    ],
+    [
+     "star_gaia@nebula"
+    ],
+    [
+     "output@nebula"
+    ],
+    [
+     "crop@nebula"
+    ],
+    [
+     "signature@nebula"
+    ],
+    [
+     "ship@nebula"
+    ]
+   ]
+  }
+ }
+}
